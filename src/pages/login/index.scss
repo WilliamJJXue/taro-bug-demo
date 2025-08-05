@@ -1,0 +1,168 @@
+.login-container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 40px 30px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .login-title {
+    font-size: 32px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 60px;
+    letter-spacing: 1px;
+  }
+
+  .error-message {
+    width: 100%;
+    padding: 10px 15px;
+    background-color: #fff1f0;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    color: #f5222d;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+
+    &::before {
+      content: "!";
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: #f5222d;
+      color: white;
+      text-align: center;
+      line-height: 20px;
+      margin-right: 8px;
+      font-weight: bold;
+    }
+  }
+
+  .input-group {
+    width: 100%;
+    margin-bottom: 20px;
+
+    .input-item {
+      width: 100%;
+      height: 56px;
+      padding: 0 16px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      font-size: 16px;
+      background-color: #fff;
+      box-sizing: border-box;
+
+      &:focus {
+        border-color: #1677ff;
+        box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.2);
+        outline: none;
+      }
+
+      &::placeholder {
+        color: #999;
+      }
+    }
+  }
+
+  .login-button {
+    width: 100%;
+    height: 56px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 500;
+    background-color: #1677ff;
+    color: #fff;
+    border: none;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+
+    &:not([disabled]) {
+      &:active {
+        background-color: #0958d9;
+      }
+    }
+
+    &[disabled] {
+      background-color: #8cc5ff;
+      color: rgba(255, 255, 255, 0.7);
+    }
+  }
+
+  .login-footer {
+    width: 100%;
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+
+    .register-link,
+    .forgot-password {
+      color: #1677ff;
+      text-decoration: none;
+      padding: 5px 0;
+      position: relative;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 1px;
+        background-color: #1677ff;
+        transition: width 0.3s ease;
+      }
+
+      &:hover::after {
+        width: 100%;
+      }
+    }
+  }
+}
+
+// 适配不同屏幕尺寸
+@media (max-width: 375px) {
+  .login-container {
+    padding: 30px 20px;
+
+    .login-title {
+      font-size: 28px;
+      margin-bottom: 40px;
+    }
+
+    .input-item,
+    .login-button {
+      height: 50px;
+    }
+  }
+}
+
+// 深色模式适配
+// @media (prefers-color-scheme: dark) {
+//   .login-container {
+//     background-color: #1a1a1a;
+
+//     .login-title {
+//       color: #fff;
+//     }
+
+//     .input-item {
+//       background-color: #2c2c2c;
+//       border-color: #444;
+//       color: #fff;
+
+//       &::placeholder {
+//         color: #888;
+//       }
+//     }
+
+//     .error-message {
+//       background-color: #420000;
+//       color: #ff8a80;
+//     }
+//   }
+// }
+    
